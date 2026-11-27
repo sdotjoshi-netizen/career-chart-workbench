@@ -1,0 +1,120 @@
+{
+ "version": 1,
+ "note": "Stored rules. Rule IDs are permanent. Claude adds new rules at the end with the next free ID (R9, R10 ...), writes the plain-words text and the structured spec, and the user confirms before saving. R1 to R8 are template rules: copy one, give the copy a new ID and edit it. 'standard': true marks the rules run by default; 'short' is the name used in headings. 'house_labels': false means the houses named by the rule itself add no house labels, only the planets and any house the chart decides.",
+ "rules": [
+  {
+   "id": "R1",
+   "name": "Planet in Kendra",
+   "owner": "template",
+   "words": "Every planet (Sun to Saturn, and Rahu and Ketu) that sits in the 1st, 4th, 7th or 10th house counted from the lagna points to the professions labelled for that planet only (the kendra houses are fixed by the rule, so their house labels are not used).",
+   "spec": {
+    "type": "planet_in_houses",
+    "houses": [
+     1,
+     4,
+     7,
+     10
+    ],
+    "from": "lagna",
+    "house_labels": false
+   },
+   "short": "Kendra",
+   "standard": true
+  },
+  {
+   "id": "R2",
+   "name": "Planet in Parivartana",
+   "owner": "template",
+   "words": "Every pair of planets (Sun to Saturn) sitting in each other's signs points to the professions labelled for those two planets and the two houses they sit in.",
+   "spec": {
+    "type": "parivartana"
+   },
+   "short": "Parivartana",
+   "standard": true
+  },
+  {
+   "id": "R3",
+   "name": "Planet in own or exalted sign",
+   "owner": "template",
+   "words": "Every planet (Sun to Saturn) in its own sign or exalted sign points to the professions labelled for that planet and the house it sits in.",
+   "spec": {
+    "type": "own_or_exalted"
+   },
+   "short": "Own or exalted",
+   "standard": false
+  },
+  {
+   "id": "R4",
+   "name": "Planet influences the 10th house",
+   "owner": "template",
+   "words": "Every planet that sits in or aspects the 10th house points to the professions labelled for that planet only (the 10th house is fixed by the rule, so its house labels are not used).",
+   "spec": {
+    "type": "influences_house",
+    "houses": [
+     10
+    ],
+    "house_labels": false
+   },
+   "short": "10th house influence",
+   "standard": false
+  },
+  {
+   "id": "R5",
+   "name": "Strongest house",
+   "owner": "template",
+   "words": "The house or houses with the highest house strength point to the professions labelled for that house.",
+   "spec": {
+    "type": "strongest_house"
+   },
+   "short": "Strongest house",
+   "standard": true
+  },
+  {
+   "id": "R6",
+   "name": "Karaka in its own house",
+   "owner": "template",
+   "words": "A planet that is a karaka of a house (List 2) and sits in that house points to the professions labelled for that planet and that house.",
+   "spec": {
+    "type": "karaka_in_own_house"
+   },
+   "short": "Karaka in own house",
+   "standard": false
+  },
+  {
+   "id": "R7",
+   "name": "Raja yoga present",
+   "owner": "template",
+   "words": "Each effective Raja yoga points to the professions labelled for the planets forming it and the houses they sit in.",
+   "spec": {
+    "type": "yoga_present",
+    "names": [
+     "Raja"
+    ],
+    "effective_only": true
+   },
+   "short": "Raja yoga",
+   "standard": false
+  },
+  {
+   "id": "R8",
+   "name": "Lord of the 10th in a kendra or trikona",
+   "owner": "template",
+   "words": "If the lord of the 10th house sits in the 1st, 4th, 5th, 7th, 9th or 10th house, the lord's planet and the house it sits in point to their labelled professions (the 10th house is fixed by the rule, so its labels are not used).",
+   "spec": {
+    "type": "lord_in_house",
+    "lord_of": 10,
+    "in_houses": [
+     1,
+     4,
+     5,
+     7,
+     9,
+     10
+    ],
+    "house_labels": false
+   },
+   "short": "10th lord",
+   "standard": false
+  }
+ ]
+}

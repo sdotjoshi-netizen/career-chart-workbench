@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{ title }} | Career-Chart Workbench</title>
+<style>
+ body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;margin:0;background:#f7f6f2;color:#1d1d1b;line-height:1.5}
+ header{background:#1f2a44;color:#fff;padding:14px 20px}
+ header b{font-size:18px} nav{margin-top:8px} nav a{color:#cfd6ea;margin-right:16px;text-decoration:none;font-size:14px;padding-bottom:3px}
+ nav a.on{color:#fff;border-bottom:2px solid #e8b04a}
+ main{max-width:980px;margin:0 auto;padding:20px}
+ form{background:#fff;border:1px solid #e3e0d6;border-radius:10px;padding:16px;margin-bottom:20px}
+ .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+ label{font-size:13px;font-weight:600;display:block} input,select{width:100%;padding:8px;border:1px solid #c9c5b8;border-radius:6px;font-size:15px;box-sizing:border-box}
+ small{color:#6b6a63;font-weight:400} button{margin-top:14px;background:#1f2a44;color:#fff;border:0;border-radius:6px;padding:10px 18px;font-size:15px;cursor:pointer}
+ .err{background:#fdecea;border:1px solid #f1b5ae;padding:10px 14px;border-radius:8px;margin-bottom:14px}
+ .out{background:#fff;border:1px solid #e3e0d6;border-radius:10px;padding:8px 18px 14px;overflow-x:auto}
+ table{border-collapse:collapse;margin:10px 0;font-size:14px} th,td{border:1px solid #d9d5c8;padding:4px 8px;text-align:left} th{background:#efece2}
+ pre{white-space:pre-wrap} .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+ .card{background:#fff;border:1px solid #e3e0d6;border-radius:10px;padding:14px} .card a{font-weight:600;color:#1f2a44}
+</style></head><body>
+<header><b>Career-Chart Workbench</b>
+<nav>
+ <a href="/" class="{{ 'on' if active=='home' }}">Home</a><a href="/chart" class="{{ 'on' if active=='chart' }}">One chart</a>
+ <a href="/compile" class="{{ 'on' if active=='compile' }}">Many charts</a><a href="/rules" class="{{ 'on' if active=='rules' }}">Rules</a>
+ <a href="/index" class="{{ 'on' if active=='index' }}">Name index</a></nav></header>
+<main>
+{% if errors %}<div class="err">{% for e in errors %}<div>{{ e }}</div>{% endfor %}</div>{% endif %}
+
+{% if active=='home' %}
+<h2>A research tool for exploring Vedic career charts</h2>
+<p>Enter birth details and the workbench calculates the chart, runs your rules (Kendra, Parivartana and Strongest house as standard) and shows the professions they point to. Names come from four frozen lists through a 69-name index, with direct matches and supporters kept apart and recurring names highlighted.</p>
+<div class="cards">
+ <div class="card"><a href="/chart">One chart</a><br>Examine a single chart in depth, with its axis scores.</div>
+ <div class="card"><a href="/compile">Many charts</a><br>Compile a CSV of charts into a single table.</div>
+ <div class="card"><a href="/rules">Rules</a><br>See every stored rule in plain words.</div>
+ <div class="card"><a href="/index">Name index</a><br>See which houses and planets reach which names.</div>
+</div>
+
+{% elif active=='chart' %}
+<form method="post"><div class="grid">
+ <div><label>Label <small>(optional)</small><input name="label" value="{{ form.get('label','') }}" placeholder="Chart 1: Lucknow, India"></label></div>
+ <div><label>Birth date<input name="date" value="{{ form.get('date','') }}" placeholder="1981-12-11" required></label></div>
+ <div><label>Birth time <small>(local, 24-hour)</small><input name="time" value="{{ form.get('time','') }}" placeholder="09:33" required></label></div>
+ <div><label>UTC offset<input name="offset" value="{{ form.get('offset','') }}" placeholder="+05:30" required></label></div>
+ <div><label>Time zone name <small>(optional)</small><input name="tzname" value="{{ form.get('tzname','') }}" placeholder="IST"></label></div>
+ <div><label>Latitude<input name="lat" value="{{ form.get('lat','') }}" placeholder="26 N 50  or  26.83" required></label></div>
+ <div><label>Longitude<input name="lon" value="{{ form.get('lon','') }}" placeholder="80 E 56  or  80.93" required></label></div>
+ <div><label>EDU-17 <small>(affects UES and HES only)</small><select name="edu17"><option value="">Not given</option><option value="Y" {{ 'selected' if form.get('edu17')=='Y' }}>Yes</option><option value="N" {{ 'selected' if form.get('edu17')=='N' }}>No</option></select></label></div>
+ <div><label>Rules <small>(blank = standard)</small><input name="rules" value="{{ form.get('rules','') }}" placeholder="R1,R2,R5 or all"></label></div>
+</div><button type="submit">Run chart</button></form>
+
+{% elif active=='compile' %}
+<form method="post" enctype="multipart/form-data">
+ <p>Fill <a href="/template.csv">MY_CHARTS_TEMPLATE.csv</a> (one chart per row), then upload it here.</p>
+ <div class="grid"><div><label>Charts file (.csv)<input type="file" name="file" accept=".csv" required></label></div>
+ <div><label>Rules <small>(blank = all)</small><input name="rules" placeholder="all or R1,R2,R5"></label></div></div>
+ <button type="submit">Compile</button></form>
+{% endif %}
+
+{% if result %}<div class="out">{{ result|safe }}</div>{% endif %}
+{% if csv_text %}<form method="post" action="/download" id="dl" style="margin-top:14px"><textarea name="csv" hidden>{{ csv_text }}</textarea><button type="submit">Download compiled.csv</button></form>{% endif %}
+</main></body></html>
